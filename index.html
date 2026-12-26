@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<title>La courtepointe familiale</title>
+<meta name="claude:search" content="Test de personnalité à quatre lettres pour toute la famille, en français, pensé pour le téléphone. On se passe un seul téléphone : chaque personne répond à 28 affirmations, une par écran, sur cinq ronds de « pas d'accord » à « d'accord », et reçoit son portrait et un carré de courtepointe coloré. La vue famille dit en mots simples qui se ressemble et où ça peut frotter. Autres noms : quiz des 16 types, test de compatibilité familiale.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffc94a,#2b1027);--ink:light-dark(#35122e,#fff0d9);--card:light-dark(#fff,#43203d);--soft:light-dark(#6a3f5f,#dcbfd0);
+--go:light-dark(#c2301c,#ff8a70);--goink:light-dark(#fff,#2b1027);--line:light-dark(#35122e2e,#fff0d933);
+--f0:light-dark(#ffc94a,#4d3208);--f1:light-dark(#ffb1bf,#5b1e37);--f2:light-dark(#97dccb,#0d4641);--f3:light-dark(#abc9ff,#22336e);
+--teal:light-dark(#0a6664,#74d8c6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,9vw,52px)}h2{font-size:clamp(25px,6.4vw,34px)}h3{font-size:20px;line-height:1.2}
+p{margin:0;max-width:62ch}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1:focus,h2:focus{outline:0}
+.wrap{max-width:720px;margin:auto;padding:24px 20px 40px;display:grid;gap:18px}
+.btn{min-height:54px;border:0;border-radius:18px;padding:12px 22px;font-weight:800;background:var(--go);color:var(--goink)}
+.btn.alt{background:var(--card);color:var(--ink)}
+.btn:active{transform:translateY(2px)}
+.link{background:none;border:0;padding:10px 0;min-height:44px;font-weight:800;text-decoration:underline;text-underline-offset:4px;text-align:start}
+.row{display:flex;flex-wrap:wrap;gap:10px}.row>.btn{flex:1 1 200px}
+label{font-weight:800;display:grid;gap:6px}
+input,select,textarea{width:100%;min-height:54px;border:2px solid var(--ink);border-radius:16px;padding:10px 16px;background:var(--card);font-weight:700}
+textarea{min-height:110px}
+small,.small{font-size:15px;color:var(--soft)}
+.card{background:var(--card);border-radius:24px;padding:20px;display:grid;gap:12px}
+.err{font-weight:800;color:var(--go)}
+.btn.bord{border:2px solid var(--ink)}
+
+/* intro */
+#hero{display:block;width:100%;height:32vh;min-height:170px;max-height:360px}
+#accueil .wrap{padding-top:20px;gap:14px}
+.puces{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.puces li{background:var(--card);border-radius:20px;padding:5px 14px;font-weight:800;font-size:15px}
+#fdebut{display:flex;flex-direction:column;gap:12px}
+.etapes{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+.etapes li{display:flex;gap:14px;align-items:center}
+.etapes svg{flex:none;width:58px;height:58px;border-radius:14px;display:block}
+.etapes b{display:block;font-size:18px;line-height:1.25}
+.deja{display:flex;flex-wrap:wrap;gap:12px;list-style:none;margin:0;padding:0}
+.deja li{width:68px;text-align:center;font-size:15px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.deja svg{width:68px;height:68px;border-radius:14px;display:block;margin-bottom:4px}
+
+/* questions */
+#quiz{min-height:100vh;min-height:100dvh;transition:background .25s;display:flex}
+#quiz .wrap{width:100%;display:flex;flex-direction:column;gap:14px;padding:12px 16px 18px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px}
+.top button{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0}
+.top div{flex:1}.top b{display:block;margin-bottom:5px;line-height:1.2}
+.fil{height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.fil i{display:block;height:100%;border-radius:9px;background:var(--ink);transition:width .25s}
+#patron{display:block;margin:0 auto;height:22vh;max-height:210px;max-width:100%;border-radius:16px}
+.enonce{flex:1 1 auto;background:var(--card);border-radius:28px;padding:20px 18px;display:flex;align-items:center;justify-content:center;text-align:center;min-height:130px}
+#q{font-size:clamp(23px,6.3vw,34px);line-height:1.22}
+#aide{text-align:center;font-weight:800;margin:0 auto}
+.ronds{display:flex;align-items:center}
+.ronds button{flex:1 1 0;border:0;background:none;height:76px;display:flex;align-items:center;justify-content:center;padding:0;color:var(--go)}
+.ronds button:nth-child(n+4){color:var(--teal)}.ronds button:nth-child(3){color:var(--soft)}
+.ronds i{width:60px;height:60px;border-radius:50%;border:4px solid;background:var(--card);display:block;transition:transform .12s}
+.ronds button:nth-child(2) i,.ronds button:nth-child(4) i{width:48px;height:48px}.ronds button:nth-child(3) i{width:36px;height:36px}
+.ronds [aria-pressed=true] i{background:currentColor}.ronds button:active i{transform:scale(.92)}
+.bouts{display:flex;justify-content:space-between;font-weight:800;font-size:18px;line-height:1.2;margin-top:-4px}.bouts span{flex:1 1 0}.bouts span:last-child{text-align:right}
+@media(max-height:600px){#patron{display:none}}
+
+/* page de fin */
+.moi{background:var(--f1)}
+.moi .wrap{justify-items:center;text-align:center;gap:14px;padding-bottom:28px}
+.moi svg{width:min(52vw,230px);border-radius:26px;display:block}
+.moi h1{font-size:clamp(30px,8.4vw,46px)}
+.tuiles{display:flex;gap:9px;justify-content:center}
+.tuiles b{flex:none;width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;font:600 34px/1 Fredoka,Nunito,sans-serif}
+#res>.wrap{padding-top:24px}
+.axes{display:flex;flex-direction:column;gap:20px}
+.axe .t{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:700;color:var(--soft)}
+.axe .t b{color:var(--ink);font-weight:800;font-size:17px}
+.bar{height:12px;border-radius:8px;background:var(--line);position:relative;margin:9px 8px 8px}
+.bar i{position:absolute;top:0;bottom:0}
+.bar u{position:absolute;top:-6px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--card);border:5px solid}
+.bar::after{content:"";position:absolute;left:calc(50% - 1px);top:-4px;bottom:-4px;width:2px;background:var(--soft)}
+.traits b{display:block}
+.barre{position:sticky;bottom:0;background:var(--bg);padding:12px 20px 16px;border-top:2px solid var(--line);z-index:2}
+.barre>div{max-width:680px;margin:auto;display:flex;gap:10px}.barre .btn{flex:1 1 0;padding:10px 12px;line-height:1.2}
+
+/* famille */
+.quilt{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));border-radius:26px;overflow:hidden;background:var(--card)}
+.quilt button{border:0;background:var(--card);padding:0 0 12px;text-align:center;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.quilt button:focus-visible{outline-offset:-4px}
+.quilt svg{display:block;width:100%;aspect-ratio:1;margin-bottom:9px}
+.quilt span{display:block;padding:0 8px;font-size:15px;color:var(--soft)}
+.band{background:var(--f1)}
+.faits{display:flex;flex-direction:column;gap:12px}
+.fait{background:var(--card);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.fait h3{overflow-wrap:anywhere;font-size:22px}
+.tete{display:flex;gap:14px;align-items:center}.tete>div:last-child{flex:1}
+.vig{flex:none;width:96px;display:flex;border-radius:14px;overflow:hidden}.vig svg{display:block;width:48px;height:48px}
+.jauge{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}
+.jauge div{flex:1;height:12px;border-radius:7px;background:var(--line);overflow:hidden}.jauge i{display:block;height:100%;background:var(--teal)}
+.fait ul{margin:3px 0 0;padding-left:20px}.fait li{margin:3px 0}
+.oui b{color:var(--teal)}.non b{color:var(--go)}
+.vide{display:flex;gap:8px}.vide i{flex:1;height:76px;border:3px dashed var(--ink);border-radius:14px;opacity:.55}
+details>summary{cursor:pointer;font-weight:800;min-height:44px;align-content:center}
+details>div{display:flex;flex-direction:column;gap:12px;padding-top:8px}
+#toast{position:fixed;inset:auto 16px 16px;margin:auto;max-width:460px;background:var(--ink);color:var(--bg);border-radius:18px;padding:12px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between;font-weight:700;z-index:9}
+#toast button{background:none;border:0;font-weight:800;text-decoration:underline;min-height:44px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<main id="accueil">
+  <svg id="hero" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="wrap">
+    <h1 tabindex="-1">La courtepointe familiale</h1>
+    <p id="sous">Le test de personnalité qu'on fait en famille, sur un seul téléphone.</p>
+    <ul class="puces"><li>28 affirmations</li><li>Environ 4 minutes</li><li>Sans inscription</li></ul>
+    <form id="fdebut">
+      <label for="prenom"><span id="lprenom"></span><input id="prenom" maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="go" placeholder="Prénom"></label>
+      <p class="err" id="errnom" role="alert" hidden>Écris ton prénom pour que la famille te reconnaisse.</p>
+      <button class="btn">Commencer le test</button>
+    </form>
+    <button class="btn alt" id="reprendre" hidden></button>
+    <button class="btn alt" id="voirfam"></button>
+    <ul class="deja" id="deja" hidden></ul>
+    <ol class="etapes" id="etapes"></ol>
+  </div>
+</main>
+
+<main id="quiz" hidden>
+  <div class="wrap">
+    <div class="top">
+      <button id="retour" aria-label="Revenir en arrière"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4 6.5 11l7 7"/></svg></button>
+      <div><b id="num"></b><div class="fil" role="progressbar" aria-label="Avancement" aria-valuemin="0" aria-valuemax="28" id="prog"><i></i></div></div>
+    </div>
+    <svg id="patron" viewBox="0 0 350 200" aria-hidden="true"></svg>
+    <div class="enonce"><h2 id="q" tabindex="-1"></h2></div>
+    <p id="aide">Plus le rond est gros, plus ta réponse est forte.</p>
+    <div class="ronds" id="ronds" role="group" aria-label="Ta réponse"></div>
+    <div class="bouts" aria-hidden="true"><span>Pas d'accord</span><small>Entre les deux</small><span>D'accord</span></div>
+  </div>
+</main>
+
+<main id="resultat" hidden><div id="res"></div></main>
+
+<main id="famille" hidden>
+  <div class="wrap">
+    <h1 tabindex="-1">Notre courtepointe</h1>
+    <p id="intro"></p>
+    <div class="vide" id="vide"><i></i><i></i><i></i><i></i></div>
+    <div class="quilt" id="quilt"></div>
+    <div id="bref" class="faits"></div>
+    <div class="row">
+      <button class="btn" id="suivant">Ajouter quelqu'un</button>
+      <button class="btn alt" id="exemple"></button>
+    </div>
+  </div>
+  <section class="band" id="paires">
+    <div class="wrap">
+      <h2>Deux par deux</h2>
+      <p>« Ça frotte » veut dire des habitudes qui peuvent agacer l'autre au quotidien. Ça n'empêche personne de s'aimer.</p>
+      <label for="qui">Voir les paires de<select id="qui"></select></label>
+      <div id="liste" class="faits"></div>
+      <button class="btn alt" id="plus" hidden></button>
+    </div>
+  </section>
+  <div class="wrap">
+    <details id="partage"><summary>Quelqu'un a fait le test sur un autre téléphone?</summary>
+      <div>
+        <p>Sur son téléphone, la personne touche « Copier mon résultat », à la fin de son portrait, et te l'envoie par message. Copie le message et colle-le ici. Rien à retaper.</p>
+        <label for="coller">Coller le message reçu<textarea id="coller" spellcheck="false"></textarea></label>
+        <p id="importe" role="status" class="small"></p>
+        <button class="btn alt" id="importer">Coudre à la famille</button>
+        <button class="btn alt" id="copier">Copier toute la famille pour un autre téléphone</button>
+      </div>
+    </details>
+    <details><summary>Comment c'est calculé</summary>
+      <div>
+        <p>Chaque axe a 7 affirmations, certaines dans un sens, d'autres dans l'autre. Un gros rond compte 3 points, un moyen 1 point, celui du milieu 0. Si tu finis pile au milieu, ta dernière réponse tranchée décide.</p>
+        <p><b>Ressemblance :</b> la distance moyenne entre deux personnes sur les quatre axes.</p>
+        <p><b>Où ça frotte :</b> les grands écarts, surtout concret/imagination et prévu/improvisé, et les cas où deux personnes tirent très fort du même bord, comme deux chefs de l'horaire.</p>
+        <p>Ces poids sont un choix de jeu, pas une mesure scientifique. Les affirmations sont originales et n'ont pas été validées en laboratoire. À prendre comme un sujet de conversation, pas comme un verdict.</p>
+        <p class="small">Inspiré des types psychologiques de Jung. Ce n'est pas le test MBTI officiel, qui est une marque déposée, et cette page n'y est pas affiliée.</p>
+      </div>
+    </details>
+    <p class="small" id="stock">Les résultats restent dans ce téléphone seulement.</p>
+    <button class="link" id="accueilbtn">Retour à l'accueil</button>
+  </div>
+</main>
+
+<div id="toast" role="status" hidden><span></span><button hidden>Annuler</button></div>
+
+<script>
+{
+/* ---------- contenu ---------- */
+// Axes : 0 E/I, 1 S/N, 2 T/F, 3 J/P. Valeur positive = première lettre (E, S, T, J).
+const LET=['EI','SN','TF','JP'];
+const MOT={E:'Vers les autres',I:'Vers soi',S:'Concret',N:'Imagination',T:'Tête',F:'Cœur',J:'Prévu',P:'Improvisé'};
+const DIT={E:"Voir du monde te donne de l'énergie.",I:"Le calme te redonne de l'énergie.",S:"Tu te fies au concret et à l'expérience.",N:"Tu vois d'abord les idées et les possibilités.",
+T:"Tu décides surtout avec ta tête.",F:"Tu décides surtout avec ton cœur.",J:"Tu aimes que ce soit prévu et réglé.",P:"Tu aimes garder tes options ouvertes."};
+// [affirmation, sens] : 1 = « d'accord » tire vers la première lettre, -1 vers la deuxième
+const Q=[
+[["Après une grosse semaine, voir du monde me redonne de l'énergie.",1],
+ ["Dans un souper de famille, j'aime mieux jaser à deux dans un coin que parler à toute la table.",-1],
+ ["Mes idées se précisent quand j'en parle à voix haute.",1],
+ ["Quand on m'appelle sans prévenir, j'aime mieux laisser sonner et écrire plus tard.",-1],
+ ["Dans un groupe où je ne connais personne, je vais me présenter.",1],
+ ["Mon voyage de rêve se fait en tout petit comité, loin des foules.",-1],
+ ["On sait vite ce que je pense.",1]],
+[["Pour assembler un meuble, je suis les étapes dans l'ordre.",1],
+ ["Quand je raconte ma journée, je parle plus de mes impressions que des détails.",-1],
+ ["Les conversations qui commencent par « imagine si… » m'allument.",-1],
+ ["Pour apprendre, il me faut un exemple concret avant la théorie.",1],
+ ["Pendant une marche, je suis dans mes pensées et je remarque peu ce qu'il y a autour.",-1],
+ ["Une recette de famille, ça se fait exactement comme grand-maman la faisait.",1],
+ ["Je me fie à ce que j'ai vécu plus qu'à mes pressentiments.",1]],
+[["Quand quelqu'un me confie un problème, je cherche tout de suite une solution.",1],
+ ["Si un proche chante faux, je trouve quelque chose de gentil à dire plutôt que la vérité.",-1],
+ ["Devant une décision difficile, la logique passe avant les émotions.",1],
+ ["Dans une chicane, faire la paix compte plus que savoir qui a raison.",-1],
+ ["On me fait plus plaisir en disant que je raisonne bien qu'en disant que je suis une bonne personne.",1],
+ ["Quand un tout-petit joue avec nous, j'adoucis les règles pour lui.",-1],
+ ["Un film triste me serre facilement la gorge.",-1]],
+[["Avant un départ, ma valise est prête d'avance.",1],
+ ["Une fin de semaine sans aucun plan, c'est le bonheur.",-1],
+ ["C'est à la dernière minute que je travaille le mieux.",-1],
+ ["Un changement de plan de dernière minute me dérange, même si c'est pour mieux.",1],
+ ["Mon coin est en désordre, mais je m'y retrouve.",-1],
+ ["Au restaurant, je choisis vite et je n'y pense plus.",1],
+ ["J'aime finir un projet avant d'en commencer un autre.",1]]];
+// nom, portrait, force, ce qui fait du bien, à surveiller
+const T={
+ISTJ:["La charpente","On ne la voit pas toujours, mais c'est elle qui tient la maison debout. Quand tu dis que ce sera fait, c'est fait.","La parole tenue et la mémoire des choses.","Un plan clair et du temps pour bien faire.","Tout porter sans dire que c'est lourd."],
+ISFJ:["La couverture chaude","Tu remarques qui a froid avant que la personne le sache. Ta façon d'aimer passe par les petits gestes.","Prendre soin sans faire de bruit.","Un merci sincère et une maison calme.","Dire oui quand tu penses non."],
+INFJ:["La lampe de chevet","Une lumière douce, qui éclaire en profondeur. Tu comprends souvent les gens avant qu'ils aient fini leur phrase.","Lire entre les lignes.","Une longue conversation vraie, puis du silence.","Attendre qu'on devine ce que tu ressens."],
+INTJ:["Le plan de la maison","Tu vois déjà la maison finie quand les autres regardent le terrain. Tu aimes les idées qui se tiennent.","Voir loin et construire en conséquence.","Un projet ambitieux et la paix pour y penser.","Oublier d'expliquer le plan aux autres."],
+ISTP:["Le coffre à outils","Peu de mots, mais le bon outil au bon moment. Tu aimes comprendre comment ça marche en le démontant.","Garder ton calme quand ça brise.","De la liberté et quelque chose à réparer.","Disparaître dans l'atelier quand ça chauffe."],
+ISFP:["Le jardin","Tu pousses à ta façon, en couleurs, sans demander la permission. Le beau et le vrai comptent plus que le bruit.","Rendre un moment beau et simple.","Créer de tes mains, sans pression.","Garder pour toi ce qui t'a blessé."],
+INFP:["La cabane dans l'arbre","Un monde entier là-haut, et on y entre sur invitation. Tu tiens à tes valeurs plus qu'à avoir raison.","Une imagination qui a du cœur.","Du temps à rêver et des gens sincères.","Prendre une remarque pour un jugement."],
+INTP:["Le grenier","Plein de trésors, de boîtes ouvertes et de questions passionnantes. Tu peux creuser une idée jusqu'à minuit.","Poser la question à laquelle personne ne pensait.","Un mystère à résoudre et personne qui presse.","Oublier le souper sur le feu."],
+ESTP:["Le trampoline","Avec toi, ça bouge tout de suite. Tu apprends en sautant et tu réagis plus vite que tout le monde.","Agir pendant que les autres hésitent.","De l'action et un défi concret.","Sauter avant de regarder qui est dessous."],
+ESFP:["La chaîne stéréo","La pièce change quand tu montes le son. Tu as le don de rendre un mardi ordinaire mémorable.","Mettre du plaisir partout.","Du monde, de la musique, du présent.","Remettre à demain ce qui est plate."],
+ENFP:["La guirlande de lumières","Tu t'allumes pour mille idées et ça éclaire tout le monde. Chaque personne t'intéresse pour vrai.","Donner aux autres le goût d'oser.","De la nouveauté et des gens qui embarquent.","Dix projets commencés, deux finis."],
+ENTP:["L'établi d'inventions","« Et si on essayait autrement? » C'est ta phrase préférée. Tu débats pour le plaisir de voir l'idée grandir.","Trouver une troisième solution.","Un bon débat et un problème neuf.","Argumenter quand l'autre voulait un câlin."],
+ESTJ:["Le calendrier du frigo","Grâce à toi, on sait qui fait quoi et à quelle heure on part. Tu fais avancer les choses pour vrai.","Organiser le chaos.","Des engagements clairs et respectés.","Diriger même en vacances."],
+ESFJ:["La grande table","Tout le monde y a sa place, et tu sais qui n'aime pas les oignons. Tu gardes la famille ensemble.","Rassembler et accueillir.","Une maison pleine et de la gratitude.","T'oublier en servant les autres."],
+ENFJ:["Le foyer","On se rapproche de toi sans trop savoir pourquoi. Tu vois ce que chacun pourrait devenir et tu l'encourages.","Faire grandir les autres.","Des liens vrais et une cause commune.","Vouloir réparer ce qui ne t'appartient pas."],
+ENTJ:["Le grand escalier","Avec toi, on monte d'un étage. Tu vois l'objectif, tu traces le chemin et tu entraînes le monde.","Décider et mobiliser.","Un défi à la hauteur et une équipe qui suit.","Monter trop vite pour les autres."]};
+// Écarts : a est du côté de la première lettre, b de la deuxième
+const OPP=[(a,b)=>`${a} se recharge avec du monde, ${b} dans le calme.`,(a,b)=>`${a} veut du concret, ${b} part dans les idées.`,
+ (a,b)=>`${a} cherche une solution, ${b} pense d'abord aux émotions.`,(a,b)=>`${a} aime que ce soit prévu, ${b} préfère improviser.`];
+const TROP={E:"Tout le monde parle en même temps.",I:"Personne ne dit quand ça ne va pas.",T:"Personne ne veut lâcher son argument.",J:"Les deux veulent mener l'horaire.",P:"Chacun attend que l'autre organise.",N:"Les idées fusent, mais les détails se perdent."};
+const PAREIL={E:"Les deux aiment voir du monde.",I:"Les deux ont besoin de calme.",S:"Les deux aiment le concret.",N:"Les deux aiment imaginer.",T:"Les deux se parlent franchement.",F:"Les deux écoutent leur cœur.",J:"Les deux aiment que ce soit prévu.",P:"Les deux aiment improviser."};
+const EXEMPLE=[["Jeanne",[15,9,-13,11]],["Marcel",[-11,17,13,15]],["Sophie",[13,-15,-9,-13]],["Théo",[-15,-13,7,-17]],["Alex",[17,7,11,-9]],["Rosalie",[-7,-9,-17,5]]];
+
+/* ---------- calcul (v : entiers impairs de -21 à 21) ---------- */
+const MAX=21,ABC='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+const type=v=>v.map((x,i)=>LET[i][x>0?0:1]).join('');
+const encode=v=>{let n=v.reduce((s,x)=>s*22+(x+MAX)/2,0),d=[];for(let i=0;i<4;i++){d.unshift(n%32);n=Math.floor(n/32)}
+  d.push((d[0]+3*d[1]+5*d[2]+7*d[3]+11)%32);return d.map(i=>ABC[i]).join('')};
+const decode=s=>{s=s.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(/^[EI][SN][TF][JP]$/.test(s))return{v:[...s].map((c,i)=>LET[i][0]===c?11:-11),approx:true};
+  const d=[...s].map(c=>ABC.indexOf(c));
+  if(d.length!==5||d.includes(-1)||(d[0]+3*d[1]+5*d[2]+7*d[3]+11)%32!==d[4])return null;
+  let n=d.slice(0,4).reduce((t,x)=>t*32+x,0);if(n>=22**4)return null;
+  const v=[];for(let i=0;i<4;i++){v.unshift((n%22)*2-MAX);n=Math.floor(n/22)}return{v}};
+const PD=[.2,.3,.2,.3],PM={E:.15,I:.08,S:0,N:.05,T:.22,F:0,J:.3,P:.12};
+const compare=(a,b)=>{let ecart=0,fd=0,fs=0;const ax=[];
+  for(let i=0;i<4;i++){const x=a[i]/MAX,y=b[i]/MAX,d=Math.abs(x-y)/2,l=LET[i][x>0?0:1];ecart+=d/4;fd+=d*PD[i];
+    let trop=0;if(x*y>0)trop=Math.max(0,Math.min(Math.abs(x),Math.abs(y))-.3)/.7*PM[l];
+    fs+=trop;ax.push({i,l,opp:x*y<0,d,trop})}
+  return{r:Math.round(100-100*ecart),e:Math.round(100-85*fd-60*fs),ax}};
+const mots=(a,b,c)=>{const A=val(a),n=x=>A[x.i]>0?OPP[x.i](a.n,b.n):OPP[x.i](b.n,a.n);
+  const f=c.ax.map(x=>({x,p:x.opp?x.d*PD[x.i]:x.trop})).filter(o=>o.x.opp?o.x.d>.2:o.p>.04).sort((p,q)=>q.p-p.p);
+  return{oui:c.ax.filter(x=>!x.opp).sort((p,q)=>p.d-q.d).map(x=>PAREIL[x.l]),non:f.map(({x})=>x.opp?n(x):TROP[x.l])}};
+const verdict=c=>(c.r>=74?'Se ressemblent beaucoup':c.r>=57?'Se ressemblent un peu':'Très différents')+(c.e>=75?', et ça coule':c.e>=61?', ça frotte un peu':', et ça peut frotter');
+
+/* ---------- dessin d'un carré ---------- */
+const C={jaune:'#ffb81f',creme:'#fff3d6',prune:'#5a1f4d',teal:'#0c7c79',menthe:'#a8e6d5',rouge:'#dd3f2b',rose:'#ff9fb1',bleu:'#3558d4',ciel:'#b5d0ff'};
+const quart=(i,x)=>{const f=Math.abs(x)>=9,p=x>0;let g='';
+  if(i===0){const[a,b]=f?[C.jaune,C.prune]:[C.creme,C.jaune];g=`<path fill="${a}" d="M0 0h50v50H0z"/>`+(p
+    ?[0,1,2,3].map(k=>{const t=k*Math.PI/6+.09,u=t+.34,s=n=>(50-70*n).toFixed(1);return`<path fill="${b}" d="M50 50L${s(Math.cos(t))} ${s(Math.sin(t))}L${s(Math.cos(u))} ${s(Math.sin(u))}z"/>`}).join('')+`<circle cx="50" cy="50" r="15" fill="${C.rouge}"/>`
+    :[42,31,20,9].map((r,k)=>`<circle cx="50" cy="50" r="${r}" fill="${[b,a,C.rose,b][k]}"/>`).join(''))}
+  if(i===1){const[a,b]=f?[C.teal,C.menthe]:[C.menthe,C.teal];g=`<path fill="${a}" d="M0 0h50v50H0z"/>`+(p
+    ?`<path fill="${b}" d="M5 5h18v18H5zM27 27h18v18H27z"/><path fill="${C.jaune}" d="M27 5h18v18H27zM5 27h18v18H5z"/>`
+    :`<path fill="${b}" d="M25 3l6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/><path fill="${C.jaune}" d="M25 16l9 9-9 9-9-9z"/>`)}
+  if(i===2){const[a,b]=f?[C.rouge,C.rose]:[C.rose,C.rouge];g=`<path fill="${a}" d="M0 0h50v50H0z"/>`+(p
+    ?`<path fill="${b}" d="M0 0h16L0 16zM33 0h17L0 50V33zM50 17v16L33 50H17z"/><path fill="${C.creme}" d="M50 42v8h-8z"/>`
+    :`<path fill="${b}" d="M25 44C8 32 4 24 4 17 4 5 20 3 25 14 30 3 46 5 46 17c0 7-4 15-21 27z"/><circle cx="25" cy="23" r="6" fill="${C.creme}"/>`)}
+  if(i===3){const[a,b]=f?[C.bleu,C.ciel]:[C.ciel,C.bleu];g=`<path fill="${a}" d="M0 0h50v50H0z"/>`+(p
+    ?`<path fill="${b}" d="M6 6h38v38H6z"/><path fill="${a}" d="M13 13h24v24H13z"/><path fill="${C.jaune}" d="M20 20h10v10H20z"/>`
+    :`<path fill="${b}" d="M25 25C25 8 12 4 3 5c2 12 9 20 22 20zM25 25c17 0 21-13 20-22-12 2-20 9-20 22zM25 25c0 17 13 21 22 20-2-12-9-20-22-20zM25 25C8 25 4 38 5 47c12-2 20-9 20-22z"/><circle cx="25" cy="25" r="6" fill="${C.jaune}"/>`)}
+  return g+`<path fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1" stroke-dasharray="3 2.4" d="M2.5 2.5h45v45h-45z"/>`};
+const carre=v=>v.map((x,i)=>`<svg x="${i%2*50}" y="${(i>>1)*50}" width="50" height="50" viewBox="0 0 50 50">${quart(i,x)}</svg>`).join('');
+const bloc=(v,alt='')=>`<svg viewBox="0 0 100 100" ${alt?`role="img" aria-label="${alt}"`:'aria-hidden="true"'}>${carre(v)}</svg>`;
+
+/* ---------- état ---------- */
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const CLE='courtepointe-1';let ok=true;
+let S={vue:'accueil',gens:[],nom:'',rep:[],qui:-1,demo:false,neuf:false,filtre:'',tout:false};
+const propre=l=>(Array.isArray(l)?l:[]).filter(p=>p&&typeof p.n==='string'&&decode(p.c||'')).map(p=>({n:p.n.slice(0,24),c:p.c}));
+const lire=()=>{try{const d=JSON.parse(localStorage.getItem(CLE)||'{}');S.gens=propre(d.gens);if(Array.isArray(d.rep)&&d.rep.length<28){S.rep=d.rep;S.nom=String(d.nom||'')}}catch{ok=false}};
+const garder=()=>{try{localStorage.setItem(CLE,JSON.stringify({gens:S.gens,nom:S.nom,rep:S.rep}))}catch{ok=false}};
+const gens=()=>S.demo?EXEMPLE.map(([n,v])=>({n,c:encode(v)})):S.gens;
+const val=p=>decode(p.c).v,approx=p=>decode(p.c).approx;
+let minut;const toast=(t,annule)=>{const e=$('toast');e.firstChild.textContent=t;const b=e.lastChild;b.hidden=!annule;b.onclick=()=>{annule();e.hidden=true};e.hidden=false;clearTimeout(minut);minut=setTimeout(()=>e.hidden=true,annule?7000:3000)};
+const ajouter=(n,c)=>{const avant=S.gens.slice(),i=S.gens.findIndex(p=>p.n.toLowerCase()===n.toLowerCase());
+  if(i<0)S.gens.push({n,c});else S.gens[i]={n,c};S.demo=false;garder();
+  if(i>=0)toast(`Le carré de ${n} est remplacé.`,()=>{S.gens=avant;garder();S.vue='famille';dessine()});return i<0?S.gens.length-1:i};
+
+/* ---------- vues ---------- */
+const ORDRE=[...Array(28).keys()].map(k=>({a:(k+(k>>2))%4,i:k>>2}));
+const points=rep=>{const v=[0,0,0,0],der=[1,1,1,1];rep.forEach((x,k)=>{const a=ORDRE[k].a;v[a]+=x;if(x)der[a]=Math.sign(x)});
+  return v.map((s,a)=>s%2?s:s?s-Math.sign(s):der[a])}; // toujours impair : jamais d'égalité, et le format des codes reste le même
+const va=v=>{S.vue=v;dessine();scrollTo(0,0);document.querySelector(`#${v} h1,#${v} h2`)?.focus({preventScroll:true})};
+const dessine=()=>{for(const v of['accueil','quiz','resultat','famille'])$(v).hidden=S.vue!==v;
+  ({accueil,quiz,resultat,famille})[S.vue]()};
+const accueil=()=>{const n=S.gens.length;
+  $('lprenom').textContent=n?"C'est à qui? Écris ton prénom":'Qui commence? Écris ton prénom';
+  $('deja').hidden=!n;$('deja').innerHTML=S.gens.map(p=>`<li>${bloc(val(p))}${esc(p.n)}</li>`).join('');
+  $('reprendre').hidden=!S.rep.length;$('reprendre').textContent=`Reprendre le test de ${S.nom}, question ${S.rep.length+1}`;
+  $('voirfam').textContent=n>1?'Voir qui se ressemble':n?'Voir la famille':'Voir un exemple de famille'};
+let bloque=false,marque=null;
+const quiz=()=>{const k=S.rep.length,{a,i}=ORDRE[k],[t,s]=Q[a][i];
+  $('quiz').style.background=`var(--f${k%4})`;$('num').textContent=`Question ${k+1} sur 28`;
+  $('prog').firstChild.style.width=`${k/28*100}%`;$('prog').setAttribute('aria-valuenow',k);
+  $('q').textContent=t;$('aide').hidden=k>0;
+  $('patron').innerHTML=PATRON.map((g,j)=>`<svg x="${j%7*50}" y="${Math.floor(j/7)*50}" width="50" height="50" viewBox="0 0 50 50">${j<k?g:`<path fill="#fff" fill-opacity=".34" d="M0 0h50v50H0z"/><path fill="none" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="4 3" d="M3 3h44v44H3z"/>`}</svg>`).join('');
+  $('ronds').innerHTML=[[-3,"Pas du tout d'accord"],[-1,"Plutôt pas d'accord"],[0,'Entre les deux'],[1,"Plutôt d'accord"],[3,"Tout à fait d'accord"]].map(([p,l])=>`<button data-x="${p*s||0}" aria-label="${l}" aria-pressed="${marque===(p*s||0)}"><i></i></button>`).join('');marque=null};
+$('ronds').onclick=e=>{const b=e.target.closest('button');if(!b||bloque)return;bloque=true;
+  for(const o of $('ronds').children)o.setAttribute('aria-pressed',o===b);
+  setTimeout(()=>{S.rep.push(+b.dataset.x);
+    if(S.rep.length===28){const c=encode(points(S.rep)),n=S.nom;S.rep=[];S.nom='';S.qui=ajouter(n,c);S.neuf=true;va('resultat')}
+    else{garder();quiz();scrollTo(0,0);$('q').focus({preventScroll:true})}
+    setTimeout(()=>bloque=false,120)},200)};
+$('retour').onclick=()=>{if(bloque)return;if(S.rep.length){marque=S.rep.pop();garder();quiz()}else va('accueil')};
+addEventListener('keydown',e=>{if(S.vue==='quiz'&&/^[1-5]$/.test(e.key)&&!e.repeat)$('ronds').children[e.key-1].click()});
+
+const resultat=()=>{const G=gens(),p=G[S.qui];if(!p){S.vue='famille';return dessine()}
+  const v=val(p),t=type(v),[nom,texte,force,bien,garde]=T[t],n=esc(p.n),TC=[C.jaune,C.teal,C.rouge,C.bleu],flou=approx(p);
+  const mou=v.map((x,i)=>i).filter(i=>Math.abs(v[i])<=3),vois=mou.length?type(v.map((x,i)=>i===mou[0]?-x:x)):'';
+  const L=G.filter((_,i)=>i!==S.qui).map(b=>({b,c:compare(v,val(b))})).sort((x,y)=>y.c.r-x.c.r),h=L[0],d=L[L.length-1];
+  const lien=(o,titre)=>{const m=mots(p,o.b,o.c),l=titre==='h'?m.oui[0]||m.non[0]:m.non[0]||m.oui[0];return`<div class="tete"><div class="vig" style="width:60px"><span style="display:block">${bloc(val(o.b)).replace('<svg','<svg style="width:60px;height:60px"')}</span></div><div><b>${titre==='h'?'Te ressemble le plus':'Le plus différent de toi'} : ${esc(o.b.n)}</b><br>${esc(l)}</div></div>`};
+  $('res').innerHTML=`<section class="moi"><div class="wrap">${bloc(v,`Carré de ${n}`)}<h1 tabindex="-1">${n}, tu es ${nom[0].toLowerCase()+nom.slice(1)}</h1>
+    <div class="tuiles" role="img" aria-label="${t}">${[...t].map((l,i)=>`<b style="background:${TC[i]};color:${i?'#fff':C.prune}">${l}</b>`).join('')}</div><p>${texte}</p></div></section>
+  <div class="wrap">
+  <div class="card"><h2>Où tu te situes</h2><div class="axes">${v.map((x,i)=>{const w=Math.abs(x)/MAX*50,l=LET[i][x>0?0:1],pos=x>0?50-w:50+w,pc=Math.round(50+w);
+    const b=k=>{const m=LET[i][k];return m===l?`<b>${MOT[m]}${flou?'':` ${pc} %`}</b>`:`<span>${MOT[m]}</span>`};
+    return`<div class="axe"><div class="t">${b(0)}${b(1)}</div><div class="bar"><i style="${x>0?'right':'left'}:50%;width:${w}%;background:${TC[i]}"></i><u style="left:${pos}%;border-color:${TC[i]}"></u></div><div>${Math.abs(x)<=3?'Tout près du milieu : un peu des deux.':DIT[l]}</div></div>`}).join('')}</div>
+    ${vois?`<p><b>Tu es près du milieu sur un axe.</b> Tu pourrais aussi te reconnaître dans ${T[vois][0].toLowerCase()} (${vois}).</p>`:''}</div>
+  <div class="card traits"><div><b>Ta force</b>${force}</div><div><b>Ce qui te fait du bien</b>${bien}</div><div><b>À surveiller</b>${garde}</div></div>
+  ${h?`<div class="card"><h2>Avec ta famille</h2>${lien(h,'h')}${L.length>1?lien(d,'d'):''}</div>`:''}
+  ${S.demo?'':`<div style="display:flex;flex-wrap:wrap;gap:0 24px"><button class="link" id="ccode">Copier mon résultat</button><button class="link" id="rsup">Retirer ce carré</button></div>`}
+  </div><div class="barre"><div>${S.demo?'':`<button class="btn${S.neuf?'':' alt'}" id="rsuiv">Au suivant!</button>`}<button class="btn${S.neuf&&!S.demo?' alt':''}" id="rfam">Voir la famille</button></div></div>`;
+  $('rfam').onclick=()=>va('famille');
+  if(S.demo)return;
+  $('ccode').onclick=()=>copie(`${p.n} : ${p.c}`,'Résultat copié. Colle-le dans un message.');
+  $('rsuiv').onclick=nouveau;
+  $('rsup').onclick=()=>{const avant=S.gens.slice();S.gens.splice(S.qui,1);garder();va('famille');toast(`Le carré de ${p.n} est retiré.`,()=>{S.gens=avant;garder();dessine()})}};
+const nouveau=()=>{S.demo=false;$('prenom').value='';va('accueil');$('prenom').focus()};
+const copie=(t,m)=>{const non=()=>toast(`Copie impossible ici. À noter : ${t}`);try{navigator.clipboard.writeText(t).then(()=>toast(m),non)}catch{non()}};
+
+const vig=(a,b)=>`<div class="vig">${bloc(val(a))}${bloc(val(b))}</div>`;
+const famille=()=>{const G=gens(),n=G.length;S.neuf=false;
+  $('intro').textContent=S.demo?"Voici une famille inventée, pour voir ce que ça donne.":n===0?"Aucun carré pour l'instant. Passez-vous ce téléphone : chaque personne fait le test à son tour.":n===1?"Un premier carré! Il en faut deux pour voir qui se ressemble.":'Touche un carré pour relire son portrait.';
+  $('vide').hidden=n>0;$('quilt').hidden=!n;
+  $('quilt').innerHTML=G.map((p,i)=>{const v=val(p),t=type(v);return`<button data-i="${i}">${bloc(v)}${esc(p.n)}<span>${T[t][0]}</span></button>`}).join('');
+  $('exemple').textContent=S.demo?"Fermer l'exemple":'Voir un exemple';$('exemple').hidden=!S.demo&&n>1;
+  $('partage').hidden=S.demo;$('copier').hidden=!S.gens.length;
+  if(!ok)$('stock').textContent="Ce navigateur ne garde rien en mémoire : ne ferme pas la page avant d'avoir fini.";
+  const L=toutes();$('bref').hidden=n<3;$('paires').hidden=n<2;
+  if(n>2){const r=[...L].sort((x,y)=>y.c.r-x.c.r),pr=r[0],df=r[r.length-1],fr=[...L].sort((x,y)=>x.c.e-y.c.e).find(o=>o!==df)||df;
+    const f=(titre,o,l)=>`<div class="fait"><div class="tete">${vig(o.a,o.b)}<div><b>${titre}</b><h3>${esc(o.a.n)} et ${esc(o.b.n)}</h3></div></div><p>${esc(l)}</p></div>`;
+    const m=o=>mots(o.a,o.b,o.c);
+    $('bref').innerHTML=f('Se ressemblent le plus',pr,m(pr).oui.slice(0,2).join(' ')||m(pr).non[0])+f('Sont les plus différents',df,m(df).non.slice(0,2).join(' ')||m(df).oui[0])+f('Pourraient se tomber sur les nerfs',fr,m(fr).non.slice(0,2).join(' ')||m(fr).oui[0])}
+  if(n>1){if(!G.some(p=>p.n===S.filtre))S.filtre='';
+    $('qui').innerHTML='<option value="">Toute la famille</option>'+G.map(p=>`<option value="${esc(p.n)}">${esc(p.n)}</option>`).join('');$('qui').value=S.filtre;$('qui').parentNode.hidden=n<3;paires()}};
+const toutes=()=>{const G=gens(),L=[];G.forEach((a,i)=>G.slice(i+1).forEach(b=>L.push({a,b,c:compare(val(a),val(b))})));return L};
+const paires=()=>{const L=toutes().filter(o=>!S.filtre||o.a.n===S.filtre||o.b.n===S.filtre).sort((x,y)=>y.c.r-x.c.r);
+  const vus=S.tout||L.length<=6?L:L.slice(0,4),li=l=>`<ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  $('liste').innerHTML=vus.map(({a,b,c})=>{const m=mots(a,b,c);return`<div class="fait"><div class="tete">${vig(a,b)}<div><h3>${esc(a.n)} et ${esc(b.n)}</h3><div>${verdict(c)}</div></div></div>
+   <div class="jauge">Ressemblance<div><i style="width:${c.r}%"></i></div>${c.r} %</div>
+   ${m.oui.length?`<div class="oui"><b>En commun</b>${li(m.oui)}</div>`:''}<div class="non"><b>Où ça peut frotter</b>${m.non.length?li(m.non):'<br>Rien de particulier.'}</div></div>`}).join('');
+  $('plus').hidden=vus.length===L.length;$('plus').textContent=`Voir les ${L.length} paires`};
+
+/* ---------- gestes ---------- */
+$('fdebut').onsubmit=e=>{e.preventDefault();const n=$('prenom').value.trim();$('errnom').hidden=!!n;if(!n)return $('prenom').focus();
+  document.activeElement?.blur();S.nom=n;S.rep=[];S.demo=false;marque=null;garder();va('quiz')};
+$('reprendre').onclick=()=>va('quiz');$('voirfam').onclick=()=>{S.demo=!S.gens.length;va('famille')};$('accueilbtn').onclick=()=>{S.demo=false;va('accueil')};
+$('suivant').onclick=nouveau;$('exemple').onclick=()=>{S.demo=!S.demo;S.tout=false;va('famille')};
+$('quilt').onclick=e=>{const b=e.target.closest('button');if(b){S.qui=+b.dataset.i;S.neuf=false;va('resultat')}};
+$('qui').onchange=e=>{S.filtre=e.target.value;S.tout=false;paires()};$('plus').onclick=()=>{S.tout=true;paires()};
+$('copier').onclick=()=>copie(S.gens.map(p=>`${p.n} : ${p.c}`).join('\n'),'Famille copiée. Colle-la dans un message.');
+$('importer').onclick=()=>{let k=0,x=0;for(const l of $('coller').value.split(/\n/)){if(!l.trim())continue;const m=l.match(/^\s*(.+?)\s*:\s*([A-Za-z0-9]{4,5})\s*$/);
+    if(m&&decode(m[2])){ajouter(m[1].slice(0,24),m[2].toUpperCase());k++}else x++}
+  $('toast').hidden=true;if(k)$('coller').value='';famille();$('importe').textContent=(k?`${k} ${k>1?'carrés ajoutés':'carré ajouté'}.`:'Aucun résultat trouvé dans ce message.')+(k&&x?` ${x} ${x>1?'lignes illisibles':'ligne illisible'}.`:'')};
+
+/* ---------- départ ---------- */
+const H=[];for(let y=0;y<4;y++)for(let x=0;x<10;x++){const h=k=>{const s=Math.sin((x*7+y*13+k*31+3)*12.9898)*43758.5453;return s-Math.floor(s)};
+  H.push(`<svg x="${x*100}" y="${y*100}" width="100" height="100" viewBox="0 0 100 100">${carre([0,1,2,3].map(k=>(h(k)>.5?1:-1)*(h(k+9)>.4?15:3)))}</svg>`)}
+$('hero').innerHTML=H.join('');
+$('etapes').innerHTML=[[[15,9,-13,11],'Réponds à ton tour','Une affirmation par écran. Pas de bonne ni de mauvaise réponse, suis ta première idée.'],[[-15,-13,7,-17],'Découvre ton portrait','Tes quatre lettres, tes forces et ton carré de courtepointe.'],[[13,-15,-9,-13],'Passe le téléphone','Dès deux personnes, vous voyez qui se ressemble et où ça peut frotter.']].map(([v,t,p])=>`<li>${bloc(v)}<div><b>${t}</b>${p}</div></li>`).join('');
+const PATRON=[...Array(28).keys()].map(j=>quart((j+Math.floor(j/7))%4,(j*5%7>3?1:-1)*(j%3?15:3)));
+const CH=['prenom','coller'];
+const debut=d=>{lire();if(d&&d.S){S={...S,...d.S,gens:S.gens.length?S.gens:propre(d.S.gens)};if(!Array.isArray(S.rep)||(S.vue==='quiz'&&S.rep.length>27))S.vue='accueil';for(const i of CH)if(d.f?.[i])$(i).value=d.f[i]}dessine()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,f:Object.fromEntries(CH.map(i=>[i,$(i).value]))}));
+if(hot?.ready)hot.ready(debut);else debut(hot?.data);
+}
+</script>
+</body>
+</html>
