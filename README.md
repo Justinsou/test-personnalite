@@ -4,4 +4,4 @@ Test de personnalité familial en français, conçu pour être utilisé à tour 
 
 **Essayer le site :** https://justinsou.github.io/test-personnalite/
 
-Le site est servi directement depuis `index.html` par GitHub Pages.
+Le site est publié depuis `index.html` par le workflow GitHub Actions « Deploy to GitHub Pages ».
