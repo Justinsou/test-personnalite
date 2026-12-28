@@ -1,7 +1,8 @@
 /* La page de gestion : créer un test, copier son lien, supprimer une carte ou un test. */
 import{initializeAuth,indexedDBLocalPersistence,browserLocalPersistence,browserPopupRedirectResolver,GoogleAuthProvider,signInWithPopup,signInWithCredential,signOut,onAuthStateChanged,connectAuthEmulator}from'firebase/auth';
 import{doc,collection,getDocs,setDoc,writeBatch,serverTimestamp}from'firebase/firestore/lite';
-import{ouvre,LOCAL}from'./base.js';
+import{ouvre}from'./base.js';
+import{LOCAL}from'./config.js';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 let auth,db,S={vue:'charge',L:[],sur:null,occupe:false,err:''};
 // 24 caractères tirés au hasard par le navigateur parmi 62 : impossible à deviner
