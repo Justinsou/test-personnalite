@@ -15,5 +15,6 @@ let pret;
 export const prepare=()=>pret??=new Promise((o,n)=>{const s=document.createElement('script');s.src='/js/envoi.js';s.onload=()=>o(window.ENVOI);s.onerror=()=>{s.remove();n(erreur('panne'))};document.head.append(s)}).catch(e=>{pret=null;throw e});
 // choisie(fiche) est appelé AVANT l'écriture : si la réponse se perd, le réessai réécrit la même fiche au lieu d'en créer une deuxième.
 export const envoie=(test,fiche,nom,v,choisie)=>avant((async()=>{const E=await prepare(),uid=await E.connecte();
-  if(!fiche||fiche.split('-')[0]!==uid){const pris=new Set((await lisPersonnes(test)).map(p=>p.id));fiche=[1,2,3,4,5,6,7,8,9].map(k=>uid+'-'+k).find(x=>!pris.has(x));if(!fiche)throw erreur('plein');choisie(fiche)}
+  if(!fiche||fiche.split('-')[0]!==uid){fiche='';for(let k=1;k<10&&!fiche;k++)if(!await E.mienne(test,uid+'-'+k))fiche=uid+'-'+k;if(!fiche)throw erreur('plein');choisie(fiche)}
   await E.ecris(test,fiche,nom,v);return fiche})(),25000);
+export const lisMienne=(test,fiche)=>avant((async()=>{const E=await prepare(),uid=await E.connecte();return fiche.startsWith(uid+'-')?E.mienne(test,fiche):null})(),25000);
