@@ -24,6 +24,7 @@ Chaque changement dans `portraits/` qui arrive sur main met à jour le site, ave
 
 * Seul le site (Hosting) est automatique. Le workflow fabrique un `firebase.json` avec la partie hosting de `firebase.json.modele`, sans adresse courriel.
 * Les règles Firestore et la connexion restent à la main : après un changement dans `firestore.rules.modele` ou dans la partie auth de `firebase.json.modele`, relance `mettre-en-ligne.sh` sur ton Mac.
+* Après un changement d'animal (un JPG de `public/img/animaux/`), lance `npm run photos` et ajoute les fichiers `.webp` au commit : ce sont eux que le site montre. Les visiteurs déjà venus peuvent voir l'ancienne photo quelques jours.
 * Après un changement dans `src/`, lance `npm run build` et ajoute les fichiers de `public/js/` au commit. Le workflow ne le fait pas.
 * La clé du compte de service est seulement dans les secrets du repo GitHub (`FIREBASE_SERVICE_ACCOUNT_TESTPERSONALITE_AF2E6`). Ne la mets jamais dans un fichier. Pour la remplacer, relance `firebase init hosting:github`, puis efface l'ancienne clé dans la console Google Cloud.
 
@@ -31,11 +32,12 @@ Chaque changement dans `portraits/` qui arrive sur main met à jour le site, ave
 Le prénom, les quatre scores et la date. Les 28 réponses restent sur l'appareil et s'effacent à la fin. Aucun mot de passe et aucune clé secrète dans les fichiers.
 
 ## Limites à connaître
+* Une personne malveillante qui a le lien pourrait ajouter beaucoup de cartes, avec un nouvel identifiant à chaque fois. Supprime le test et crée-en un autre si ça arrive.
 * Toute personne qui a le lien voit les cartes et peut en ajouter une. Personne ne peut modifier ou effacer celle d'un autre. Toi, tu peux supprimer.
 * La demande de ne pas indexer est respectée par Google. Un robot malhonnête peut l'ignorer, mais il lui faudrait quand même le lien.
 * Si une personne efface les données de son navigateur ou change d'appareil, elle peut encore voir sa carte, mais plus la refaire. Supprime l'ancienne dans la gestion.
 
 ## Pour le code
-`npm install`, puis `npm run build` après un changement dans `src/`. Essais : émulateurs Auth, Firestore et Hosting, puis `node essais/regles.mjs` et `node essais/parcours.mjs` (paquets firebase-tools, @firebase/rules-unit-testing et jsdom, Java 25). Mets admin@exemple.test comme adresse pour les essais.
+`npm install`, puis `npm run build` après un changement dans `src/`. Essais : émulateurs Auth, Firestore et Hosting, puis `node essais/regles.mjs`, `node essais/parcours.mjs` et `node essais/reseau.mjs` (paquets firebase-tools, @firebase/rules-unit-testing et jsdom, Java 25). Mets admin@exemple.test comme adresse pour les essais. Dans un vrai navigateur, ajoute `http://127.0.0.1:8080 http://127.0.0.1:9099` à `connect-src` dans ta copie de `firebase.json`, sinon la protection CSP bloque les émulateurs.
 
 Polices Young Serif et Instrument Sans, licence SIL OFL. Photos CC0, liste dans photos-sources.json.

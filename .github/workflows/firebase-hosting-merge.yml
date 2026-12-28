@@ -19,7 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      # Versions figées : ce workflow reçoit une clé, un outil modifié ailleurs ne doit pas pouvoir la lire.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
       - name: Fabriquer firebase.json (Hosting seulement)
@@ -31,12 +32,13 @@ jobs:
           fi
           jq -e 'any(.hosting.headers[]; .source == "**" and any(.headers[]; .key == "X-Robots-Tag" and (.value | contains("noindex"))))' firebase.json > /dev/null \
             || { echo "::error::L'en-tête noindex manque dans le modèle."; exit 1; }
-      - uses: FirebaseExtended/action-hosting-deploy@v0
+      - uses: FirebaseExtended/action-hosting-deploy@29553fc0f0df023a63adbadd02d89f8e4011932a # v0
         with:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_TESTPERSONALITE_AF2E6 }}
           channelId: live
           projectId: testpersonalite-af2e6
           entryPoint: ./portraits
+          firebaseToolsVersion: 16.0.1
       - name: Vérifier le site et noindex
         run: |
           curl -fsSI --retry 5 --retry-all-errors --max-time 20 https://testpersonalite-af2e6.web.app/ | tee entetes.txt

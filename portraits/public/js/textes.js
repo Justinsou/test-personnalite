@@ -5,7 +5,7 @@
 const TITRE='PorTraits, test de personnalité';
 // Logo : mets le fichier dans public/img/ et écris son adresse, par exemple '/img/logo.svg'. Vide, le titre est écrit en texte.
 const LOGO='/img/logo.svg';
-// Dossier des 16 animaux, un fichier par portrait : ISTJ.jpg, ENFP.jpg, etc.
+// Dossier des 16 animaux, un fichier par portrait : ISTJ.jpg, ENFP.jpg, etc. Après un changement, lance npm run photos.
 const ANIMAUX='/img/animaux/';
 // Description de chaque photo
 const LEG={"ISTJ": "Un castor qui tient sa branche", "ISFJ": "Des chevaux collés pour se réchauffer", "INFJ": "Un hibou aux grands yeux", "INTJ": "Un chat penché sur ses papiers", "ISTP": "Un raton laveur qui examine quelque chose", "ISFP": "Un bourdon dans la lavande", "INFP": "Un koala dans son arbre", "INTP": "Un suricate qui regarde au loin", "ESTP": "Un kangourou aux aguets", "ESFP": "Un ara rouge vif", "ENFP": "Un chien souriant dans la lumière", "ENTP": "Une loutre assise bien droite sur une roche", "ESTJ": "Des outardes qui partent ensemble", "ESFJ": "Des canetons serrés ensemble", "ENFJ": "Un manchot et sa colonie", "ENTJ": "Des chèvres de montagne sur un rocher"};

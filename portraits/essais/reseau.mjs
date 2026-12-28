@@ -1,0 +1,19 @@
+// Essais de réseau faible sur les émulateurs : réponse perdue, réseau muet, limite de neuf cartes : node essais/reseau.mjs
+import{JSDOM,VirtualConsole}from'jsdom';
+const B=process.env.SITE||'http://localhost:5000',dodo=ms=>new Promise(r=>setTimeout(r,ms)),D0='http://127.0.0.1:8080/v1/projects/demo-portraits/databases/(default)/documents',H={Authorization:'Bearer owner','Content-Type':'application/json'};
+const neuf=async()=>{const t=('Reseau'+Math.random().toString(36).slice(2)+'abcdefghijklmnopqrstuvwx').replace(/[^A-Za-z0-9]/g,'').slice(0,24);await fetch(`${D0}/tests/${t}`,{method:'PATCH',headers:H,body:JSON.stringify({fields:{nom:{stringValue:'R'},cree:{timestampValue:new Date().toISOString()}}})});return t};
+const cartes=async t=>((await(await fetch(`${D0}/tests/${t}/personnes`,{headers:H})).json()).documents||[]).map(d=>d.fields.nom.stringValue);
+const page=async(t,mem,f)=>{const vc=new VirtualConsole;const d=await JSDOM.fromURL(B+'/t/'+t,{runScripts:'dangerously',resources:'usable',pretendToBeVisual:true,virtualConsole:vc,beforeParse(w){Object.entries(mem).forEach(([k,x])=>w.localStorage.setItem(k,x));w.fetch=(u,o)=>f(new URL(u,B),o);Object.assign(w,{Headers,Request,Response,TextEncoder,TextDecoder,AbortController,AbortSignal});w.matchMedia=q=>({matches:/reduce/.test(q),addEventListener(){}});w.scrollTo=()=>{}}});
+ const p={w:d.window,txt:()=>d.window.document.getElementById('app').textContent,mem:()=>Object.fromEntries(Object.keys(d.window.localStorage).map(k=>[k,d.window.localStorage.getItem(k)])),att:async(g,ms=9000)=>{for(let i=0;i<ms/50;i++){try{if(g())return true}catch{}await dodo(50)}return false}};return p};
+const attente=(n)=>JSON.stringify({nom:n,rep:[],miens:[],attente:{nom:n,v:[1,1,1,1],id:null},refaire:null});
+const ecrit=(u,o)=>/8080/.test(u.host)&&(/commit/.test(u.pathname)||o?.method==='PATCH');
+const cas={
+ async 'réponse perdue, puis réessai : une seule carte'(){const t=await neuf();let perdu=0;const p=await page(t,{['test:'+t]:attente('Lise')},async(u,o)=>{const r=await fetch(u,o);if(ecrit(u,o)&&!perdu++)throw new TypeError('Failed to fetch');return r});
+  await p.att(()=>perdu&&/pas encore envoy|portrait est pr/.test(p.txt()));await dodo(500);const m=p.mem();p.w.close();const q=await page(t,m,fetch);await q.att(()=>JSON.parse(q.mem()['test:'+t]).attente===null);const c=await cartes(t);q.w.close();return[c.length===1,c.join(',')]},
+ async 'réseau qui ne répond jamais : message en moins de 20 s'(){const t=await neuf();const p=await page(t,{},(u,o)=>/8080/.test(u.host)?new Promise((_,n)=>o?.signal?.addEventListener('abort',()=>n(new DOMException('x','AbortError')))):fetch(u,o));const ok=await p.att(()=>/ne s’ouvre pas/.test(p.txt()),20000);const x=p.txt().slice(0,40);p.w.close();return[ok,x]},
+ async 'neuf cartes déjà faites : message clair'(){const t=await neuf();let uid;const p=await page(t,{['test:'+t]:attente('Un')},fetch);await p.att(()=>JSON.parse(p.mem()['test:'+t]).miens.length);const m=p.mem(),id=JSON.parse(m['test:'+t]).miens[0];uid=id.split('-')[0];
+  for(let k=2;k<10;k++)await fetch(`${D0}/tests/${t}/personnes/${uid}-${k}`,{method:'PATCH',headers:H,body:JSON.stringify({fields:{nom:{stringValue:'P'+k},v:{arrayValue:{values:[1,1,1,1].map(x=>({integerValue:String(x)}))}},fait:{timestampValue:new Date().toISOString()}}})});
+  p.w.document.querySelector('[data-nouveau]')?.click();p.w.close();m['test:'+t]=attente('Dix');const q=await page(t,m,fetch);await dodo(3500);q.w.document.querySelector('[data-va=famille]')?.click();await dodo(500);const x=q.w.document.querySelector('.etat')?.textContent||'';q.w.close();return[/neuf/i.test(x),x.slice(0,120)]}
+};
+const r=await Promise.all(Object.entries(cas).map(async([n,f])=>{try{const[ok,x]=await f();return`${ok?'ok   ':'RATÉ '} ${n}${ok?'':' → '+x}`}catch(e){return`RATÉ  ${n} → ${e.stack.slice(0,200)}`}}));
+console.log(r.join('\n'));process.exit(0);
