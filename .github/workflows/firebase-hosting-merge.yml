@@ -1,0 +1,43 @@
+# Met PorTraits en ligne après un push sur main. Hosting seulement.
+# Créé avec « firebase init hosting:github », puis adapté : pas d'aperçu pour les PR,
+# et firebase.json est fabriqué ici, sans adresse courriel, à partir du modèle.
+# Les règles Firestore et la connexion restent à la main : portraits/mettre-en-ligne.sh
+name: Mettre PorTraits en ligne
+on:
+  push:
+    branches: [main]
+    paths:
+      - "portraits/**"
+      - ".github/workflows/firebase-hosting-merge.yml"
+permissions:
+  contents: read
+concurrency:
+  group: firebase-hosting-live
+  cancel-in-progress: false
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fabriquer firebase.json (Hosting seulement)
+        working-directory: portraits
+        run: |
+          jq -e '{hosting: .hosting} | select(.hosting != null)' firebase.json.modele > firebase.json
+          if grep -qE 'ADRESSE_ADMIN|[^"/ ]+@[^"/ ]+\.[a-z]+' firebase.json; then
+            echo "::error::firebase.json contient une adresse."; exit 1
+          fi
+          jq -e 'any(.hosting.headers[]; .source == "**" and any(.headers[]; .key == "X-Robots-Tag" and (.value | contains("noindex"))))' firebase.json > /dev/null \
+            || { echo "::error::L'en-tête noindex manque dans le modèle."; exit 1; }
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_TESTPERSONALITE_AF2E6 }}
+          channelId: live
+          projectId: testpersonalite-af2e6
+          entryPoint: ./portraits
+      - name: Vérifier le site et noindex
+        run: |
+          curl -fsSI --retry 5 --retry-all-errors --max-time 20 https://testpersonalite-af2e6.web.app/ | tee entetes.txt
+          grep -qi '^x-robots-tag:.*noindex' entetes.txt
