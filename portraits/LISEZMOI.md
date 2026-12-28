@@ -17,7 +17,15 @@ Si le script bloque à la connexion ou à la base de données, fais ces deux ét
 * Firestore, Create database : édition Standard, base (default), lieu northamerica-northeast1 (Montréal), mode production. Le lieu ne peut plus changer après.
 
 ## Changer un texte, le titre, le logo ou un animal
-Tout est dans `public/js/textes.js` et `public/img/`. Relance ensuite le script.
+Tout est dans `public/js/textes.js` et `public/img/`. Une fois le changement dans la branche main sur GitHub, le site se met à jour tout seul.
+
+## Mise en ligne automatique
+Chaque changement dans `portraits/` qui arrive sur main met à jour le site, avec `.github/workflows/firebase-hosting-merge.yml`. Le résultat se voit dans l'onglet Actions du repo. Les PR ne mettent rien en ligne.
+
+* Seul le site (Hosting) est automatique. Le workflow fabrique un `firebase.json` avec la partie hosting de `firebase.json.modele`, sans adresse courriel.
+* Les règles Firestore et la connexion restent à la main : après un changement dans `firestore.rules.modele` ou dans la partie auth de `firebase.json.modele`, relance `mettre-en-ligne.sh` sur ton Mac.
+* Après un changement dans `src/`, lance `npm run build` et ajoute les fichiers de `public/js/` au commit. Le workflow ne le fait pas.
+* La clé du compte de service est seulement dans les secrets du repo GitHub (`FIREBASE_SERVICE_ACCOUNT_TESTPERSONALITE_AF2E6`). Ne la mets jamais dans un fichier. Pour la remplacer, relance `firebase init hosting:github`, puis efface l'ancienne clé dans la console Google Cloud.
 
 ## Ce qui est gardé
 Le prénom, les quatre scores et la date. Les 28 réponses restent sur l'appareil et s'effacent à la fin. Aucun mot de passe et aucune clé secrète dans les fichiers.
