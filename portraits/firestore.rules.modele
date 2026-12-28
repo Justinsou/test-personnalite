@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{base}/documents {
+    // ADRESSE_ADMIN est remplacé par mettre-en-ligne.sh, dans une copie qui reste sur ton Mac.
+    function admin() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() == 'ADRESSE_ADMIN';
+    }
+    // Un score d'axe : entier impair de -21 à 21, comme dans le calcul du test.
+    function score(x) { return x is int && x >= -21 && x <= 21 && x % 2 != 0; }
+
+    match /tests/{test} {
+      allow get: if true;            // il faut déjà connaître l'identifiant du lien
+      allow list, delete: if admin();
+      allow create: if admin() && test.size() >= 24
+        && request.resource.data.keys().hasOnly(['nom', 'cree'])
+        && request.resource.data.nom is string
+        && request.resource.data.nom.size() > 0 && request.resource.data.nom.size() <= 60
+        && request.resource.data.cree == request.time;
+
+      match /personnes/{fiche} {
+        function existe() { return exists(/databases/$(base)/documents/tests/$(test)); }
+        // La fiche porte l'identifiant invisible de l'appareil qui l'a créée. Neuf cartes au plus par appareil.
+        function aMoi() { return request.auth != null && fiche.matches('^' + request.auth.uid + '-[1-9]$'); }
+        function valide() {
+          let d = request.resource.data;
+          return d.keys().hasOnly(['nom', 'v', 'fait']) && d.keys().hasAll(['nom', 'v', 'fait'])
+            && d.nom is string && d.nom.size() > 0 && d.nom.size() <= 24
+            && d.fait == request.time
+            && d.v is list && d.v.size() == 4
+            && score(d.v[0]) && score(d.v[1]) && score(d.v[2]) && score(d.v[3]);
+        }
+        allow read: if admin() || existe();
+        allow create, update: if aMoi() && valide() && existe();
+        allow delete: if admin();
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+# PorTraits, test de personnalité
+
+Chaque personne ouvre un lien, écrit son prénom et fait le test sur son appareil. Une seule personne a un compte, pour créer et supprimer des tests à l'adresse /gestion.
+
+## Mettre en ligne
+1. Dans https://console.firebase.google.com, crée un projet. Reste sur le plan gratuit Spark. Google Analytics n'est pas nécessaire. Note l'identifiant du projet, il devient l'adresse du site.
+2. Sur ton Mac, ouvre Terminal. Écris `bash ` avec une espace, glisse le fichier mettre-en-ligne.sh dans la fenêtre, puis appuie sur Entrée.
+3. Écris l'identifiant du projet et ton adresse Google. Connecte-toi quand la page s'ouvre, puis écris oui.
+4. Ouvre l'adresse /gestion affichée à la fin, connecte-toi avec Google, crée un test et copie son lien.
+
+Sans questions, une fois connecté avec `firebase login` : `bash mettre-en-ligne.sh IDENTIFIANT_DU_PROJET TON_ADRESSE_GOOGLE oui`
+
+S'il manque l'outil de Firebase, le script te donne la commande officielle pour l'installer. Pour changer de projet ou d'adresse, efface le fichier .reglages.
+
+Si le script bloque à la connexion ou à la base de données, fais ces deux étapes dans la console, puis relance-le :
+* Authentication, Sign-in method : active Anonymous et Google.
+* Firestore, Create database : édition Standard, base (default), lieu northamerica-northeast1 (Montréal), mode production. Le lieu ne peut plus changer après.
+
+## Changer un texte, le titre, le logo ou un animal
+Tout est dans `public/js/textes.js` et `public/img/`. Relance ensuite le script.
+
+## Ce qui est gardé
+Le prénom, les quatre scores et la date. Les 28 réponses restent sur l'appareil et s'effacent à la fin. Aucun mot de passe et aucune clé secrète dans les fichiers.
+
+## Limites à connaître
+* Toute personne qui a le lien voit les cartes et peut en ajouter une. Personne ne peut modifier ou effacer celle d'un autre. Toi, tu peux supprimer.
+* La demande de ne pas indexer est respectée par Google. Un robot malhonnête peut l'ignorer, mais il lui faudrait quand même le lien.
+* Si une personne efface les données de son navigateur ou change d'appareil, elle peut encore voir sa carte, mais plus la refaire. Supprime l'ancienne dans la gestion.
+
+## Pour le code
+`npm install`, puis `npm run build` après un changement dans `src/`. Essais : émulateurs Auth, Firestore et Hosting, puis `node essais/regles.mjs` et `node essais/parcours.mjs` (paquets firebase-tools, @firebase/rules-unit-testing et jsdom, Java 25). Mets admin@exemple.test comme adresse pour les essais.
+
+Polices Young Serif et Instrument Sans, licence SIL OFL. Photos CC0, liste dans photos-sources.json.
