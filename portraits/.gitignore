@@ -1,0 +1,8 @@
+# Restent sur ton Mac : ils contiennent ton adresse
+.reglages
+firestore.rules
+firebase.json
+.firebaserc
+.firebase/
+node_modules/
+*.log

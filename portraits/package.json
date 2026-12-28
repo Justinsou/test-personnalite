@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "scripts": { "build": "esbuild src/app.js src/gestion.js --bundle --minify --target=es2020,safari15 --outdir=public/js" },
+  "dependencies": { "firebase": "13.5.1" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

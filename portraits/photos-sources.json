@@ -1,0 +1,114 @@
+{
+ "ISTJ": {
+  "photo": "BeaverCloseup-TimLumley.jpg",
+  "auteur": "Beaver67",
+  "licence": "CC0",
+  "animal": "Un castor qui tient sa branche",
+  "lien": "Le castor. Il bâtit, et ça tient."
+ },
+ "ISFJ": {
+  "photo": "Horses keeping each other warm (Unsplash).jpg",
+  "auteur": "Jeremy Bishop",
+  "licence": "CC0",
+  "animal": "Des chevaux collés pour se réchauffer",
+  "lien": "Les chevaux. Ils se gardent au chaud entre eux."
+ },
+ "INFJ": {
+  "photo": "Orange eyed owl (Unsplash).jpg",
+  "auteur": "Harm Weustink",
+  "licence": "CC0",
+  "animal": "Un hibou aux grands yeux",
+  "lien": "Le hibou. Il comprend avant la fin de la phrase."
+ },
+ "INTJ": {
+  "photo": "Cat scholar (Unsplash).jpg",
+  "auteur": "Daria Nepriakhina",
+  "licence": "CC0",
+  "animal": "Un chat penché sur ses papiers",
+  "lien": "Le chat au bureau. Il relit son plan."
+ },
+ "ISTP": {
+  "photo": "Nosy raccoon (Unsplash).jpg",
+  "auteur": "Anna Salisbury",
+  "licence": "CC0",
+  "animal": "Un raton laveur qui examine quelque chose",
+  "lien": "Le raton laveur. Il veut voir comment ça marche."
+ },
+ "ISFP": {
+  "photo": "Bee on lavender (Unsplash).jpg",
+  "auteur": "Jenna Lee",
+  "licence": "CC0",
+  "animal": "Un bourdon dans la lavande",
+  "lien": "Le bourdon. Il suit les couleurs, à sa façon."
+ },
+ "INFP": {
+  "photo": "Cute Koala (Unsplash).jpg",
+  "auteur": "Vita Vilcina",
+  "licence": "CC0",
+  "animal": "Un koala dans son arbre",
+  "lien": "Le koala. Il a son monde à lui, là-haut."
+ },
+ "INTP": {
+  "photo": "Meerkat looking ahead (Unsplash).jpg",
+  "auteur": "Alistair Dent",
+  "licence": "CC0",
+  "animal": "Un suricate qui regarde au loin",
+  "lien": "Le suricate. Il a encore une question."
+ },
+ "ESTP": {
+  "photo": "Cute Kangaroo (Unsplash).jpg",
+  "auteur": "michael waters",
+  "licence": "CC0",
+  "animal": "Un kangourou aux aguets",
+  "lien": "Le kangourou. Il est déjà prêt à sauter."
+ },
+ "ESFP": {
+  "photo": "Red parrot (Unsplash).jpg",
+  "auteur": "Ganapathy Kumar",
+  "licence": "CC0",
+  "animal": "Un ara rouge vif",
+  "lien": "Le perroquet. Il met de la couleur et du son."
+ },
+ "ENFP": {
+  "photo": "Happy dog at Anjuna Beach (Unsplash).jpg",
+  "auteur": "Samantha Scholl",
+  "licence": "CC0",
+  "animal": "Un chien souriant dans la lumière",
+  "lien": "Le chien. Content de voir tout le monde, pour vrai."
+ },
+ "ENTP": {
+  "photo": "Fabulous otter on rocks (Unsplash).jpg",
+  "auteur": "Victoria Alexander",
+  "licence": "CC0",
+  "animal": "Une loutre assise bien droite sur une roche",
+  "lien": "La loutre. Bien installée pour un bon débat."
+ },
+ "ESTJ": {
+  "photo": "Geese Leaving (Unsplash).jpg",
+  "auteur": "Gary Bendig",
+  "licence": "CC0",
+  "animal": "Des outardes qui partent ensemble",
+  "lien": "Les outardes. Elles savent à quelle heure on part."
+ },
+ "ESFJ": {
+  "photo": "Duckling chicks (Unsplash).jpg",
+  "auteur": "Roksolana Zasiadko",
+  "licence": "CC0",
+  "animal": "Des canetons serrés ensemble",
+  "lien": "Les canetons. Tout le monde a sa place."
+ },
+ "ENFJ": {
+  "photo": "Penguin flock in Antarctica (Unsplash).jpg",
+  "auteur": "Eamonn Maguire",
+  "licence": "CC0",
+  "animal": "Un manchot et sa colonie",
+  "lien": "Le manchot. Tout le monde se rapproche de lui."
+ },
+ "ENTJ": {
+  "photo": "Mountain goats (Unsplash).jpg",
+  "auteur": "Medena Rosa",
+  "licence": "CC0",
+  "animal": "Des chèvres de montagne sur un rocher",
+  "lien": "Les chèvres de montagne. Elles montent, et les autres suivent."
+ }
+}
