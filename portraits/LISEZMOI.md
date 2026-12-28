@@ -31,9 +31,12 @@ Chaque changement dans `portraits/` qui arrive sur main met à jour le site, ave
 ## Ce qui est gardé
 Le prénom, les quatre scores et la date. Les 28 réponses restent sur l'appareil et s'effacent à la fin. Aucun mot de passe et aucune clé secrète dans les fichiers.
 
+## Résultats cachés, puis ouverts
+Un nouveau test est caché : chaque personne voit seulement son portrait. Quand la famille est réunie, ouvre /gestion et appuie sur « Ouvrir les résultats ». Les pages déjà ouvertes se mettent à jour en quelques secondes, et chacun clique sur son nom. Le verrou est dans les règles Firestore. Tant que c'est caché, la gestion montre qui a fini, pas les résultats.
+
 ## Limites à connaître
 * Une personne malveillante qui a le lien pourrait ajouter beaucoup de cartes, avec un nouvel identifiant à chaque fois. Supprime le test et crée-en un autre si ça arrive.
-* Toute personne qui a le lien voit les cartes et peut en ajouter une. Personne ne peut modifier ou effacer celle d'un autre. Toi, tu peux supprimer.
+* Toute personne qui a le lien peut ajouter une carte, et voir toutes les cartes une fois les résultats ouverts. Personne ne peut modifier ou effacer celle d'un autre. Toi, tu peux supprimer.
 * La demande de ne pas indexer est respectée par Google. Un robot malhonnête peut l'ignorer, mais il lui faudrait quand même le lien.
 * Si une personne efface les données de son navigateur ou change d'appareil, elle peut encore voir sa carte, mais plus la refaire. Supprime l'ancienne dans la gestion.
 

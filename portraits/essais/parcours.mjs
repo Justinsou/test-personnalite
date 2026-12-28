@@ -24,27 +24,32 @@ const sec=()=>[...G.D.querySelectorAll('.test')].find(s=>s.textContent.includes(
 let M=await ouvre(che);v('Marie ouvre le lien sans compte',await M.att('Commencer le test'));v('titre',M.D.title==='PorTraits, test de personnalité');v('logo affiché',!!M.D.querySelector('h1 img[src="/img/logo.svg"]'));
 v('aucune trace des anciens titres ni de la courtepointe',!/courtepointe|La charpente|La grande table/i.test(M.txt()));
 M.ecris('prenom','  ');v('nom vide refusé',await M.att('Écris ton prénom pour que')&&!M.D.getElementById('err').hidden);
-M.ecris('prenom','Marie');v('message avant le test',await M.att('Réponds comme tu es, naturellement'));v('avis sur qui voit les portraits',M.txt().includes('Toutes les personnes qui ont le lien'));M.clic('[data-va=question]');
+M.ecris('prenom','Marie');v('message avant le test',await M.att('Réponds comme tu es, naturellement'));v('avis sur qui voit les portraits',M.txt().includes('ouvrira les résultats'));M.clic('[data-va=question]');
 await reponds(M,k=>k%5,0,12);await M.att('Question 13 sur 28');M.clic('[data-retour]');await M.att('Question 12 sur 28');v('retour en arrière garde le choix',M.D.querySelector('[aria-pressed=true]')?.dataset.rep==='1',M.D.querySelector('.ech').innerHTML.slice(0,200));M.clic('[data-rep="1"]');await M.att('Question 13 sur 28');
 let mem=M.mem();M.w.close();M=await ouvre(che,mem);v('test interrompu puis repris au même endroit',await M.att('Reprendre à la question 13'));M.clic('[data-va=question]');await reponds(M,k=>k%5,12);
 v('portrait de Marie',await M.att('Où tu te situes'));const J=M.w.eval('J'),rep=[...Array(28).keys()].map(k=>{const{a,i}=J.ORDRE[k];return J.ECH[k%5][0]*J.Q[a][i][1]||0}),att=J.type(J.points(rep));v('même résultat que le calcul d’origine ('+att+')',M.D.querySelector('.port h1').textContent===att);
-v('envoi terminé',await M.att(()=>!M.D.querySelector('.etat')));v('seule sur le test : message clair',M.txt().includes('Personne d’autre'));
+v('envoi terminé',await M.att(()=>!M.D.querySelector('.etat')));v('caché : son portrait, pas ceux des autres',M.txt().includes('résultats des autres sont cachés')&&!M.D.querySelector('.actes [data-va=famille]'));
 v('les 28 réponses sont effacées de l’appareil',JSON.parse(M.mem()['test:'+che.slice(3)]).rep.length===0);
 // deuxième appareil, même prénom, panne de réseau
-const P=await ouvre(che);await P.att('Commencer le test');P.ecris('prenom','marié');v('même prénom signalé',await P.att('Il y a déjà une carte au nom de Marie'));P.ecris('prenom','Marie B.');await P.att('Réponds comme');P.clic('[data-va=question]');await reponds(P,k=>(k*3+1)%5,0,27);
+const P=await ouvre(che);await P.att('Commencer le test');v('caché : aucun nom ne paraît',!P.txt().includes('Marie')&&!P.D.querySelector('.noms'));P.ecris('prenom','Marie B.');await P.att('Réponds comme');P.clic('[data-va=question]');await reponds(P,k=>(k*3+1)%5,0,27);
 P.horsLigne.v=true;await P.att('Question 28 sur 28');P.clic('[data-rep="4"]');v('sans réseau : portrait gardé et message',await P.att('n’est pas encore envoyé'));
 let pm=P.mem();P.w.close();const P2=await ouvre(che,pm);v('envoyé tout seul au retour',await P2.att(()=>JSON.parse(P2.mem()['test:'+che.slice(3)]).attente===null));v('page d’accueil : ton portrait est prêt',await P2.att('Marie B., ton portrait est prêt'));
-P2.clic('[data-va=famille]');v('comparaison à deux',await P2.att('Marie et Marie B.')||P2.txt().includes('Marie B. et Marie'));v('pas de palmarès à deux personnes',!P2.txt().includes('Toutes les paires'));
+v('caché : pas de lien vers la famille',!P2.D.querySelector('[data-va=famille]'));P2.clic('[data-va=portrait]');await P2.att('Où tu te situes');v('caché : la page de Marie B. ne contient pas les autres',P2.w.eval('document.body.textContent').split('Marie').length===P2.w.eval('document.body.textContent').split('Marie B.').length);P2.clic('[data-va=accueil]');
 // refaire
 mem=M.mem();M.w.close();M=await ouvre(che,mem);await M.att('ton portrait est prêt');M.clic('[data-refaire]');await M.att('Réponds comme');M.clic('[data-va=question]');await reponds(M,()=>4);await M.att('Où tu te situes');await M.att(()=>!M.D.querySelector('.etat'));
 await G.w.location; const lisG=async()=>{const g=await ouvre('/gestion',G.mem());await g.att(nom);return g};let G2=await lisG();const cartes=()=>[...[...G2.D.querySelectorAll('.test')].find(s=>s.textContent.includes(nom)).querySelectorAll('li')];
 v('refaire remplace la carte, sans doublon',cartes().length===2,cartes().map(x=>x.textContent).join('|'));v('la gestion reste connectée',G2.txt().includes('Tes tests'));
 // autre personne, même appareil, nom hostile
 M.clic('[data-va=accueil]');await M.att('ton portrait est prêt');M.clic('[data-nouveau]');M.ecris('prenom','<img src=x>');await M.att('Réponds comme');M.clic('[data-va=question]');await reponds(M,()=>0);await M.att('Où tu te situes');await M.att(()=>!M.D.querySelector('.etat'));
-M.clic('[data-va=famille]');v('trois personnes : palmarès et paires',await M.att('Toutes les paires'));v('un prénom ne peut pas injecter de code',!M.D.querySelector('img[src=x]'));
+v('gestion : qui a fini, sans les résultats',await(async()=>{G2=await lisG();return cartes().length===3&&cartes().every(x=>/a fini/.test(x.textContent)&&!/[EI][SN][TF][JP]/.test(x.textContent))})());
+const sec2=()=>[...G2.D.querySelectorAll('.test')].find(s=>s.textContent.includes(nom));sec2().querySelector('[data-demande]').click();await G2.att('Oui, ouvrir les résultats');v('ouvrir demande une confirmation',G2.txt().includes('Résultats cachés')===false||!!G2.D.querySelector('[data-ouvre]'));G2.clic('[data-ouvre]');v('résultats ouverts',await G2.att(()=>sec2().textContent.includes('Résultats ouverts')));
+v('une page déjà ouverte se met à jour toute seule',await(async()=>{for(let i=0;i<4;i++)if(await P2.att(()=>P2.D.querySelectorAll('.noms [data-qui]').length===3))return true})());
+[...P2.D.querySelectorAll('.noms [data-qui]')].find(b=>b.textContent==='Marie').click();v('cliquer sur un nom montre son portrait',await P2.att(()=>P2.D.querySelector('.port .leg b').textContent==='Marie'));
+const Z=await ouvre(che);v('ouvert : un appareil neuf voit les noms',await Z.att(()=>Z.D.querySelectorAll('.noms [data-qui]').length===3));Z.clic('.noms [data-nouveau]');Z.ecris('prenom','marié');v('ouvert : même prénom signalé',await Z.att('Il y a déjà une carte au nom de Marie'));
+M.clic('[data-va=accueil]');await M.att(()=>M.D.querySelector('.noms [data-va=famille]')||(M.w.document.dispatchEvent(new M.w.Event('visibilitychange')),false));M.clic('.noms [data-va=famille]');v('trois personnes : palmarès et paires',await M.att('Toutes les paires'));v('un prénom ne peut pas injecter de code',!M.D.querySelector('img[src=x]'));
 M.clic('[data-choix="0"]');M.clic('[data-choix="1"]');v('choisir deux cartes',M.D.querySelectorAll('.mains [aria-pressed=true]').length===2);
-const avant=M.txt();M.w.history.back();v('bouton retour du téléphone',await M.att('Où tu te situes'));
-M.clic('[data-va=accueil]');M.clic('[data-exemple]');v('exemple marqué comme inventé',await M.att('Ces personnes sont inventées'));
+M.w.history.back();v('bouton retour du téléphone',await M.att('Les résultats sont ouverts'));
+M.clic('[data-exemple]');v('exemple marqué comme inventé',await M.att('Ces personnes sont inventées'));
 // suppression
 G2=await lisG();let li=cartes().find(x=>x.textContent.includes('<img'));v('la gestion montre le nom hostile en texte',!!li);li.querySelector('[data-sup]').click();await G2.att('Oui, supprimer pour toujours');G2.clic('[data-oui]');v('supprimer une carte',await G2.att(()=>cartes().length===2));
 const[]=[];[...G2.D.querySelectorAll('.test')].find(s=>s.textContent.includes(nom)).querySelector(':scope>div:last-child [data-sup]').click();G2.clic('[data-non]');v('annuler ne supprime rien',G2.txt().includes(nom));

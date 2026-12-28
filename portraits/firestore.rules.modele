@@ -20,6 +20,11 @@ service cloud.firestore {
         && request.resource.data.nom.size() > 0 && request.resource.data.nom.size() <= 60
         && request.resource.data.cree == request.time;
 
+      // Le seul changement permis : ouvrir ou cacher les résultats.
+      allow update: if admin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ouvert'])
+        && request.resource.data.ouvert is bool;
+
       match /personnes/{fiche} {
         function existe() { return exists(/databases/$(base)/documents/tests/$(test)); }
         // La fiche porte l'identifiant invisible de l'appareil qui l'a créée. Neuf cartes au plus par appareil.
@@ -32,7 +37,10 @@ service cloud.firestore {
             && d.v is list && d.v.size() == 4
             && score(d.v[0]) && score(d.v[1]) && score(d.v[2]) && score(d.v[3]);
         }
-        allow read: if admin() || existe();
+        // Tant que l'admin n'a pas ouvert les résultats, un appareil lit seulement ses propres cartes.
+        function ouvert() { return get(/databases/$(base)/documents/tests/$(test)).data.get('ouvert', false) == true; }
+        allow get: if admin() || aMoi() || ouvert();
+        allow list: if admin() || ouvert();
         allow create, update: if aMoi() && valide() && existe();
         allow delete: if admin();
       }
